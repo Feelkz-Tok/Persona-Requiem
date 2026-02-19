@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etmos x Persona - Hub de Criação</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="sidebar">
+    <h1 class="logo">ETMOS <span class="accent">x</span> PERSONA</h1>
+    <div class="nav-buttons">
+        <button class="nav-btn active" data-target="hub">Visão Geral</button>
+        <button class="nav-btn" data-target="creation">Ficha Completa</button> <button class="nav-btn" data-target="grimoire">Palavras (Partículas)</button>
+        <button class="nav-btn" data-target="combat">Regras de Combate</button>
+        <button class="nav-btn action-btn" id="save-btn">Salvar Progresso</button>
+        <button class="nav-btn action-btn" id="export-btn">Exportar Ficha</button>
+    </div>
+    <div class="status-bar">
+        <span id="save-status">Não salvo</span>
+    </div>
+</nav>
+
+        <main class="content">
+            
+            <section id="hub" class="tab-content active">
+                <h2>Visão Geral do Sistema</h2>
+                <div class="card">
+                    <h3>Bem-vindo ao Velvet Room de Criação</h3>
+                    <p>Este é o hub central para gerenciar seus personagens de <strong>Etmos x Persona</strong>. Utilize o menu lateral para navegar entre as seções.</p>
+                    <p>O sistema mistura a magia das palavras de Etmos com a psicologia junguiana de Persona.</p>
+                </div>
+                <div class="card-grid">
+                    <div class="card mini">
+                        <h4>Corpo</h4>
+                        <p>Define seus Pontos de Vida e testes físicos.</p>
+                    </div>
+                    <div class="card mini">
+                        <h4>Mente</h4>
+                        <p>Define o nível máximo de magias e testes mentais.</p>
+                    </div>
+                    <div class="card mini">
+                        <h4>Alma</h4>
+                        <p>Define seu Limite de Estresse e poder mágico.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="creation" class="tab-content">
+    <h2>Ficha de Personagem</h2>
+    
+    <div class="form-group card">
+        <h3>Dados Pessoais</h3>
+        <div class="row">
+            <div class="col">
+                <label>Nome</label>
+                <input type="text" id="char-name" placeholder="Ex: Ren Amamiya">
+            </div>
+            <div class="col">
+                <label>Conceito</label>
+                <input type="text" id="char-concept">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <label>Raça</label>
+                <input type="text" id="char-race" placeholder="Humano, Sombra...">
+            </div>
+            <div class="col">
+                <label>Origem (Escolha 2)</label>
+                <div class="row-tight">
+                    <input type="text" id="char-origin-1" placeholder="Origem 1">
+                    <input type="text" id="char-origin-2" placeholder="Origem 2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="attributes-container">
+        <div class="attr-box">
+            <label>CORPO <span id="val-body">1</span></label>
+            <input type="range" id="attr-body" min="1" max="6" value="1">
+            <div class="stat-result">
+                <small>PV Máximo</small>
+                <span id="res-pv">4</span>
+            </div>
+        </div>
+
+        <div class="attr-box">
+            <label>MENTE <span id="val-mind">1</span></label>
+            <input type="range" id="attr-mind" min="1" max="6" value="1">
+            <div class="stat-result">
+                <small>Nível Magia</small>
+                <span id="res-magic-lvl">1</span>
+            </div>
+        </div>
+
+        <div class="attr-box">
+            <label>ALMA <span id="val-soul">1</span></label>
+            <input type="range" id="attr-soul" min="1" max="6" value="1">
+            <div class="stat-result">
+                <small>Limite Estresse</small>
+                <span id="res-stress">5</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Perícias</h3>
+        <div class="row">
+            <div class="col">
+                <label>Teóricas (2)</label>
+                <select id="skill-theo-1" class="skill-select theoretical"></select>
+                <select id="skill-theo-2" class="skill-select theoretical" style="margin-top:10px"></select>
+                <div id="desc-theo" class="skill-desc">Selecione uma perícia para ver o efeito.</div>
+            </div>
+            <div class="col">
+                <label>Práticas (2)</label>
+                <select id="skill-prac-1" class="skill-select practical"></select>
+                <select id="skill-prac-2" class="skill-select practical" style="margin-top:10px"></select>
+                <div id="desc-prac" class="skill-desc">Selecione uma perícia para ver o efeito.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Grimório</h3>
+        <div class="row">
+            <div class="col">
+                <label>Tipo de Grimório</label>
+                <select id="grimoire-type">
+                    <option value="">Selecione...</option>
+                    <option value="interno">Grimório Interno</option>
+                    <option value="construido">Grimório Construído</option>
+                    <option value="trazido">Grimório Trazido</option>
+                </select>
+            </div>
+        </div>
+        <div id="grimoire-details" class="rules-box hidden">
+            </div>
+    </div>
+
+    <div class="card persona-theme">
+        <h3>Persona</h3>
+        <div class="row">
+            <div class="col">
+                <label>Nome</label>
+                <input type="text" id="persona-name">
+            </div>
+            <div class="col">
+                <label>Arcana</label>
+                <select id="persona-arcana">
+                    <option value="Louco">O Louco</option>
+                    <option value="Mago">O Mago</option>
+                    <option value="Sacerdotisa">A Sacerdotisa</option>
+                    <option value="Mundo">O Mundo</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <label>Estágio</label>
+                <select id="persona-stage">
+                    <option value="Base">Base</option>
+                    <option value="Desperto">Desperto</option>
+                    <option value="Supremo">Supremo</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <label>Habilidade Especial</label>
+                <textarea id="persona-ability" rows="3"></textarea>
+            </div>
+        </div>
+    </div>
+</section>
+
+            <section id="grimoire" class="tab-content">
+                <h2>Grimório & Palavras (Partículas)</h2>
+                
+                <div class="form-group">
+                    <label>Tipo de Grimório</label>
+                    <select id="grimoire-type">
+                        <option value="interno">Interno (Poder vem de dentro)</option>
+                        <option value="construido">Construído (Item tecnológico/mágico)</option>
+                        <option value="trazido">Trazido (Pacto ou entidade externa)</option>
+                    </select>
+                </div>
+
+                <div class="particles-grid">
+                    <div class="particle-col">
+                        <h3>Funções (Max 2)</h3>
+                        <div class="particle-inputs" id="container-functions">
+                            <input type="text" placeholder="Função 1" class="inp-func">
+                            <input type="text" placeholder="Função 2" class="inp-func">
+                        </div>
+                    </div>
+                    <div class="particle-col">
+                        <h3>Objetos (Max 3)</h3>
+                        <div class="particle-inputs" id="container-objects">
+                            <input type="text" placeholder="Objeto 1" class="inp-obj">
+                            <input type="text" placeholder="Objeto 2" class="inp-obj">
+                            <input type="text" placeholder="Objeto 3" class="inp-obj">
+                        </div>
+                    </div>
+                    <div class="particle-col">
+                        <h3>Características (Max 4)</h3>
+                        <div class="particle-inputs" id="container-chars">
+                            <input type="text" placeholder="Caract. 1" class="inp-char">
+                            <input type="text" placeholder="Caract. 2" class="inp-char">
+                            <input type="text" placeholder="Caract. 3" class="inp-char">
+                            <input type="text" placeholder="Caract. 4" class="inp-char">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+             <section id="combat" class="tab-content">
+                <h2>Regras de Combate</h2>
+                <div class="rules-container">
+                    <div class="rule-box">
+                        <h4>Turnos e Ações</h4>
+                        <p>O combate segue ordem de iniciativa baseada em testes de Mente ou modificadores específicos.</p>
+                    </div>
+                    <div class="rule-box">
+                        <h4>Dano e Ferimentos</h4>
+                        <p>O dano reduz diretamente os PV. Se PV chegar a 0, o personagem cai inconsciente.</p>
+                    </div>
+                    <div class="rule-box">
+                        <h4>Estresse</h4>
+                        <p>Uso excessivo de magia ou trauma psicológico aumenta o estresse. Ao atingir o limite (4 + Alma), o personagem sofre um colapso (Sombra assume).</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

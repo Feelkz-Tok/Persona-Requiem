@@ -1,0 +1,233 @@
+:root {
+    --p5-red: #d91e18;
+    --p5-black: #111111;
+    --p5-gray: #2d2d2d;
+    --p5-white: #f0f0f0;
+    --p5-yellow: #f5e042;
+    --p5-blue: #0055ff;
+    --font-header: 'Teko', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--p5-black);
+    color: var(--p5-white);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    background-image: 
+        linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 75%, #1a1a1a 75%, #1a1a1a),
+        linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 75%, #1a1a1a 75%, #1a1a1a);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    display: flex;
+}
+
+/* Estrutura Principal */
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden; /* Mantém a barra lateral fixa e o conteúdo rolável */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background-color: black;
+    border-right: 4px solid var(--p5-red);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    z-index: 10;
+    flex-shrink: 0; /* Impede que a sidebar amasse */
+}
+
+.logo {
+    font-family: var(--font-header);
+    font-size: 2.8rem;
+    color: var(--p5-white);
+    text-align: center;
+    margin-bottom: 30px;
+    line-height: 1;
+}
+
+.logo .accent { color: var(--p5-red); }
+
+.nav-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 2px solid var(--p5-white);
+    color: var(--p5-white);
+    padding: 12px 15px;
+    font-family: var(--font-header);
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    clip-path: polygon(5% 0, 100% 0, 100% 90%, 95% 100%, 0 100%, 0 10%);
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background-color: var(--p5-red);
+    border-color: var(--p5-red);
+    color: black;
+    padding-left: 25px;
+}
+
+.action-btn {
+    margin-top: 10px;
+    border-color: var(--p5-yellow);
+    color: var(--p5-yellow);
+}
+
+.status-bar {
+    margin-top: auto;
+    color: #666;
+    font-size: 0.8rem;
+    text-align: center;
+    padding-top: 20px;
+}
+
+/* Conteúdo Principal */
+.content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto; /* Permite rolar apenas o conteúdo */
+    background: rgba(0,0,0,0.85);
+}
+
+.tab-content {
+    display: none;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.tab-content.active { display: block; }
+
+h2 {
+    font-family: var(--font-header);
+    font-size: 3.5rem;
+    border-bottom: 4px solid var(--p5-red);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+h3 {
+    font-family: var(--font-header);
+    font-size: 2.2rem;
+    color: var(--p5-red);
+    margin-bottom: 15px;
+}
+
+/* Cards e Seções */
+.card {
+    background: #1a1a1a;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--p5-red);
+    position: relative;
+}
+
+.row { display: flex; gap: 20px; margin-bottom: 15px; }
+.col { flex: 1; display: flex; flex-direction: column; }
+
+label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #888;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+input[type="text"], select, textarea {
+    background: #0a0a0a;
+    border: 1px solid #333;
+    border-left: 3px solid var(--p5-red);
+    color: white;
+    padding: 12px;
+    font-size: 1rem;
+    outline: none;
+}
+
+/* Atributos Sliders */
+.attributes-container {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.attr-box {
+    background: #111;
+    padding: 20px;
+    flex: 1;
+    border: 1px solid #222;
+}
+
+.attr-box label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.attr-box label span {
+    color: var(--p5-red);
+    font-size: 2.5rem;
+    font-family: var(--font-header);
+}
+
+.stat-result {
+    background: var(--p5-red);
+    color: black;
+    padding: 8px;
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Regras Dinâmicas */
+.skill-desc {
+    font-size: 0.9rem;
+    color: #bbb;
+    margin-top: 10px;
+    padding: 12px;
+    background: rgba(255,255,255,0.05);
+    border-left: 2px solid var(--p5-yellow);
+    min-height: 50px;
+}
+
+.rules-box {
+    margin-top: 15px;
+    padding: 15px;
+    background: #050505;
+    border: 1px solid var(--p5-red);
+}
+
+/* Tema Persona (Azul) */
+.persona-theme {
+    border-left-color: var(--p5-blue) !important;
+    background: linear-gradient(135deg, #0a0a0a 0%, #001030 100%) !important;
+}
+
+.persona-theme h3 { color: var(--p5-blue); }
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .app-container { flex-direction: column; height: auto; overflow: visible; }
+    .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 4px solid var(--p5-red); }
+    .content { padding: 20px; }
+    .attributes-container, .row { flex-direction: column; }
+}
